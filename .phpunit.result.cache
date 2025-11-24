@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"Tests\\Unit\\StoryGeneratorServiceTest::test_generate_questions_always_at_least_five_for_microcuento":0.02,"Tests\\Unit\\StoryGeneratorServiceTest::test_generate_questions_always_at_least_five_for_muycorto":0}}

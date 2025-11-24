@@ -31,4 +31,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // OpenAI (API key centralizada en services)
+    'openai' => [
+        'key' => env('OPENAI_API_KEY'),
+    ],
+
 ];

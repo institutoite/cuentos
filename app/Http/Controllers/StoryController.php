@@ -25,14 +25,38 @@ class StoryController extends Controller
         $validated = $request->validate([
             'genre' => ['required','string'],
             'tone' => ['required','string'],
-            'length' => ['required','string','in:corto,medio,largo,larguisimo'],
+            'length' => ['required','string','in:microcuento,muycorto,corto,mediano,largo,larguisimo'],
+            'generate_image' => ['nullable','in:1'],
+            'crypto_uri' => ['nullable','string','max:255'],
+            'include_qr' => ['nullable','in:1'],
+            'generate_pdf' => ['nullable','in:1'],
         ]);
         $user = Auth::user();
+
+        // Enforce Pro rules: only microcuento and muycorto are free
+        $proLengths = ['corto','mediano','largo','larguisimo'];
+        if (in_array($validated['length'], $proLengths) && !$user->is_pro) {
+            return back()->with('status','La longitud seleccionada es Pro. Actualiza tu cuenta para usarla.');
+        }
+        if (!empty($validated['generate_pdf']) && !$user->is_pro) {
+            return back()->with('status','Generar PDF es una función Pro.');
+        }
         $result = $service->generate($user, $validated);
+
+        // Si se solicito generar imagen (y es Pro), intentar generar
+        if (!empty($validated['generate_image'])) {
+            if (!$user->is_pro) {
+                return back()->with('status','Generar imagen es una función Pro.');
+            }
+            $image = $service->generateImage($result['content'], $result['metadata']['profile_used'] ?? []);
+            $result['metadata']['image'] = $image;
+        }
+
+        $title = $service->generateTitle($result['content'], $result['metadata']['profile_used'] ?? []);
 
         $story = Story::create([
             'user_id' => $user->id,
-            'title' => 'Cuento de '.$user->nombre_nino ?? 'Cuento',
+            'title' => $title,
             'content' => $result['content'],
             'genre' => $validated['genre'],
             'tone' => $validated['tone'],
@@ -41,10 +65,39 @@ class StoryController extends Controller
                 'questions' => $result['questions'],
                 'profile_used' => $result['metadata']['profile_used'],
                 'prompt' => $result['metadata']['prompt'],
+                'image' => $result['metadata']['image'] ?? null,
+                'include_qr' => !empty($validated['include_qr']),
+                'crypto_uri' => $validated['crypto_uri'] ?? null,
+                'generated_pdf' => !empty($validated['generate_pdf']),
             ]
         ]);
 
+        // If PDF requested and user is pro, redirect to download route (attempt)
+        if (!empty($validated['generate_pdf']) && $user->is_pro) {
+            return redirect()->route('stories.pdf', $story);
+        }
+
         return redirect()->route('stories.show', $story);
+    }
+
+    public function pdf(Story $story)
+    {
+        $this->authorizeOwnership($story);
+        $user = Auth::user();
+        if (!$user->is_pro) {
+            return back()->with('status','PDF es una función Pro.');
+        }
+
+        try {
+            if (!class_exists('Barryvdh\\DomPDF\\Facade\\Pdf')) {
+                return back()->with('status','Generación de PDF no disponible. Ejecuta: composer require barryvdh/laravel-dompdf');
+            }
+            $view = view('story.pdf', compact('story'));
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($view->render());
+            return $pdf->download(($story->title ?? 'cuento').'.pdf');
+        } catch (\Throwable $e) {
+            return back()->with('status','Error generando PDF: '.$e->getMessage());
+        }
     }
 
     public function show(Story $story)

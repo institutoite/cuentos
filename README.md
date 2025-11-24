@@ -61,6 +61,38 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## OpenAI Ping Endpoint
+
+Se agregó un endpoint público para verificar la conectividad con la API de OpenAI sin necesidad de autenticación de usuario.
+
+Ruta: `/openai/ping`
+
+Configura en tu `.env`:
+```
+OPENAI_API_KEY=tu_clave
+OPENAI_MODEL=gpt-4o-mini
+OPENAI_TEMPERATURE=0.8
+```
+
+Levanta el servidor:
+```bash
+php artisan serve
+```
+
+Visita: `http://localhost:8000/openai/ping`
+
+Respuesta esperada (ejemplo):
+```json
+{
+	"ok": true,
+	"reply": "OK",
+	"model": "gpt-4o-mini",
+	"usage": { "prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 7 }
+}
+```
+
+Si hay un error (clave faltante, fallo de API) se devuelve JSON con detalles para diagnóstico. Para pruebas automáticas se incluye `tests/Feature/OpenAIPingTest.php` que finge la respuesta de OpenAI.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

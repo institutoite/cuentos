@@ -6,6 +6,11 @@
     <title>@yield('title','Cuentos')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}" />
     <style>
+        :root {
+            --color-primary: rgb(38,186,165);
+            --color-secondary: rgb(55,95,122);
+            --color-border: #e6eef0;
+        }
         .app-shell { min-height:100vh; background:#f6f9f9; }
         .app-nav { display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.6rem; background:linear-gradient(90deg,var(--color-secondary),var(--color-primary)); color:#fff; }
         .app-nav a { color:#fff; text-decoration:none; font-weight:600; margin-right:1rem; }

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Carbon\Carbon;
 
 class ProfileController extends Controller
 {
@@ -46,6 +48,33 @@ class ProfileController extends Controller
         }
 
         $user->update($data);
+
+        // Si viene desde el modal, actualizar counters
+        if ($request->input('from_modal')) {
+            $user->profile_prompt_shown_count = ($user->profile_prompt_shown_count ?? 0) + 1;
+            $user->profile_prompt_last_shown_at = Carbon::now();
+            $user->save();
+        }
+
         return redirect()->route('stories.index')->with('status','Perfil actualizado');
+    }
+
+    // Dismiss permanently via AJAX
+    public function dismissPermanent(Request $request)
+    {
+        $user = Auth::user();
+        $user->profile_prompt_disabled = true;
+        $user->save();
+        return response()->json(['ok' => true]);
+    }
+
+    // Mark prompt as seen (increment counter and update last_shown_at)
+    public function promptSeen(Request $request)
+    {
+        $user = Auth::user();
+        $user->profile_prompt_shown_count = ($user->profile_prompt_shown_count ?? 0) + 1;
+        $user->profile_prompt_last_shown_at = Carbon::now();
+        $user->save();
+        return response()->json(['ok' => true]);
     }
 }

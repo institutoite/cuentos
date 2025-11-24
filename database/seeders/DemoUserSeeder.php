@@ -16,7 +16,7 @@ class DemoUserSeeder extends Seeder
 
         User::create([
             'name' => 'Usuario Demo',
-            'email' => 'demo@cuentos.test',
+            'email' => 'demo@demo.com',
             'password' => Hash::make('123456'),
             'nombre_nino' => 'Alex',
             'pronombre' => 'él',

@@ -18,6 +18,12 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+
+            // Profile prompt tracking (progressive profile collection)
+            $table->boolean('profile_prompt_disabled')->default(false);
+            $table->timestamp('profile_prompt_last_shown_at')->nullable();
+            $table->integer('profile_prompt_shown_count')->default(0);
+
             $table->timestamps();
         });
     }

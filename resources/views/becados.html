@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mensajes Becas ITE Educabol</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      text-align: center;
+      color: rgb(55, 95, 122);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.6rem;
+      border-bottom: 1px solid #e2e6f0;
+    }
+
+    thead {
+      background: rgb(55, 95, 122);
+      color: white;
+    }
+
+    tr:hover {
+      background: #f0f5ff;
+    }
+
+    .btn {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      color: white;
+      font-size: 0.85rem;
+    }
+
+    .btn-wa {
+      background: #25d366;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #ccd3e0;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Mensajes para Becados – ITE Educabol</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Estudiante</th>
+        <th>Teléfono tutor</th>
+        <th>Enviar WhatsApp</th>
+      </tr>
+    </thead>
+    <tbody id="lista"></tbody>
+  </table>
+
+  <textarea id="mensaje" placeholder="Aquí aparecerá el mensaje generado..."></textarea>
+</div>
+
+<script>
+  // LISTA EDITABLE DE ESTUDIANTES
+  const estudiantes = [
+    { nombre: "JHULY GABRIELA FLORES QUINTEROS", telefono: "59167752343" },
+    { nombre: "DIANA AYELIN MAMANI LOPEZ", telefono: "59175301112" },
+    { nombre: "ANDREA SILVANA MITA MAMANI", telefono: "59172178861" },
+    { nombre: "THIAGO ADRIANO VELASCO ANAGUA", telefono: "59167795721" },
+    { nombre: "JESUS ANGEL FLORES AVILA", telefono: "59167874475" },
+    { nombre: "MELANY AMANDA FLORES CANAVIRI", telefono: "59169930809" },
+    { nombre: "ROBIN JOSUE MEJIA LAIME", telefono: "59175517616" },
+    { nombre: "DENILZON SILVA VIDAL", telefono: "59175531795" },
+    { nombre: "OSCAR BEJARANO BARCAYA", telefono: "59169172251" },
+    { nombre: "NOE ALVEIRO NOMEY CASTEDO", telefono: "59177140314" },
+    { nombre: "SARAY PEREZ RODRIGUEZ", telefono: "59178153657" },
+    { nombre: "NISI YISSEL PESOA ZAMBRANA", telefono: "59171004015" }
+  ];
+
+  // MENSAJE BASE
+  function crearMensaje(nombre) {
+    return (
+      "Buenas tardes 😊. Le saludamos de ITE Educabol para informarle que su hijo/a " +
+      nombre +
+      " ha sido becado/a para las clases de apoyo escolar.\n\n" +
+      "Mañana realizaremos la primera sesión, en el horario de 2:00 p.m. a 3:30 p.m.\n\n" +
+      "Estas clases están diseñadas para acompañar su transición de 6to de primaria a 1ro de secundaria, " +
+      "reforzando las áreas fundamentales para un buen inicio académico.\n\n" +
+      "📍 Lugar: ITE Educabol\n" +
+      "🕑 Horario: 2:00 p.m. – 3:30 p.m.\n" +
+      "🎒 Enviar con: Cuaderno y lápiz\n\n" +
+      "Muchas gracias por su apoyo.\n" +
+      "ITE Educabol"
+    );
+  }
+
+  // ENVIAR MENSAJE DIRECTO
+  function enviarWhatsApp(nombre, telefono) {
+    const mensaje = crearMensaje(nombre);
+
+    // Mostrar mensaje en la caja de texto
+    document.getElementById("mensaje").value = mensaje;
+
+    // Copiar al portapapeles
+    navigator.clipboard.writeText(mensaje).catch(() => {});
+
+    // Abrir WhatsApp con el mensaje
+    const url =
+      "https://wa.me/" +
+      telefono +
+      "?text=" +
+      encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+  }
+
+  // CARGAR TABLA
+  function cargar() {
+    const tbody = document.getElementById("lista");
+    tbody.innerHTML = "";
+
+    estudiantes.forEach((est, i) => {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${est.nombre}</td>
+        <td>+${est.telefono}</td>
+        <td>
+          <button class="btn btn-wa" onclick="enviarWhatsApp('${est.nombre}', '${est.telefono}')">
+            WhatsApp
+          </button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  cargar();
+</script>
+
+</body>
+</html>

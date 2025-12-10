@@ -1,34 +1,34 @@
 @extends('layouts.app')
 @section('title','Generar Cuento')
 @section('content')
-<div class="card" style="max-width:640px;margin:0 auto;">
-    <h1 style="font-size:1.3rem;font-weight:700;color:var(--color-secondary);margin:0 0 1rem;">Generar Cuento</h1>
+<div class="card" style="max-width:680px;margin:0 auto;">
+    <h1 style="font-size:2rem;font-weight:700;color:var(--color-secondary);margin:0 0 1.5rem;text-align:center;text-shadow:3px 3px 0 rgba(38,186,165,0.2);">✨ Crear Tu Cuento Mágico ✨</h1>
     <form id="story-generate-form" method="post" action="{{ route('stories.generate') }}">@csrf
         <div class="form-group">
             <label for="genre">Género</label>
-            <select id="genre" name="genre" required style="width:100%;padding:.7rem .8rem;border:1px solid var(--color-border);border-radius:10px;background:var(--color-bg-soft);">
-                <option value="aventura">Aventura</option>
-                <option value="fantasia">Fantasía</option>
-                <option value="comedia">Comedia</option>
-                <option value="ciencia ficción">Ciencia ficción</option>
-                <option value="misterio">Misterio</option>
-                <option value="terror">Terror</option>
+            <select id="genre" name="genre" required style="width:100%;padding:.9rem 1rem;border:3px solid var(--color-primary);border-radius:15px;background:#fff;font-size:1.05rem;font-weight:600;color:var(--color-secondary);">
+                <option value="aventura">🗺️ Aventura</option>ion>
+                <option value="fantasia">🧙 Fantasía</option>
+                <option value="comedia">😄 Comedia</option>
+                <option value="ciencia ficción">🚀 Ciencia ficción</option>
+                <option value="misterio">🔍 Misterio</option>
+                <option value="terror">👻 Terror</option>
             </select>
         </div>
         <div class="form-group">
             <label for="tone">Tono</label>
-            <select id="tone" name="tone" required style="width:100%;padding:.7rem .8rem;border:1px solid var(--color-border);border-radius:10px;background:var(--color-bg-soft);">
-                <option value="divertido">Divertido</option>
-                <option value="tierno">Tierno</option>
-                <option value="educativo">Educativo</option>
-                <option value="motivador">Motivador</option>
-                <option value="misterioso">Misterioso</option>
+            <select id="tone" name="tone" required style="width:100%;padding:.9rem 1rem;border:3px solid var(--color-secondary);border-radius:15px;background:#fff;font-size:1.05rem;font-weight:600;color:var(--color-secondary);">
+                <option value="divertido">😂 Divertido</option>
+                <option value="tierno">💕 Tierno</option>
+                <option value="educativo">📚 Educativo</option>
+                <option value="motivador">💪 Motivador</option>
+                <option value="misterioso">🤔 Misterioso</option>
             </select>
         </div>
         <div class="form-group">
             <label for="length">Duración</label>
             @php($isPro = Auth::check() && Auth::user()->is_pro)
-            <select id="length" name="length" required style="width:100%;padding:.7rem .8rem;border:1px solid var(--color-border);border-radius:10px;background:var(--color-bg-soft);">
+            <select id="length" name="length" required style="width:100%;padding:.9rem 1rem;border:3px solid var(--color-primary);border-radius:15px;background:#fff;font-size:1.05rem;font-weight:600;color:var(--color-secondary);">
                 <option value="microcuento" data-pro="0">Microcuento (gratis)</option>
                 <option value="muycorto" data-pro="0">Muy corto (gratis)</option>
                 <option value="corto" data-pro="1">Corto (Pro)</option>
@@ -53,7 +53,7 @@
             <label style="margin:0;">Generar imagen para el cuento</label>
             <label style="margin-left:auto;font-size:.9rem;"><input type="checkbox" id="generate_image" name="generate_image" value="1" /> Generar imagen (Pro)</label>
         </div>
-        <button class="btn-primary" type="submit">Generar</button>
+        <button class="btn-primary" type="submit" style="width:100%;padding:1rem;font-size:1.2rem;font-weight:700;background:var(--color-primary);color:#fff;border:none;border-radius:20px;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 15px rgba(38,186,165,0.4);margin-top:1rem;">🎨 Generar Mi Cuento Ahora 🎨</button>
     </form>
     <div id="generate-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9999;align-items:center;justify-content:center;">
         <div style="background:#fff;padding:1.2rem 1.4rem;border-radius:12px;display:flex;gap:1rem;align-items:center;min-width:260px;">

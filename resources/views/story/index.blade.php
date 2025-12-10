@@ -3,7 +3,7 @@
 @section('content')
 <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
-        <h1 style="font-size:1.4rem;font-weight:700;color:var(--color-secondary);margin:0;">Mis Cuentos</h1>
+        <h1 style="font-size:2rem;font-weight:700;color:var(--color-secondary);margin:0;text-shadow:3px 3px 0 rgba(38,186,165,0.2);">📚 Mis Cuentos Mágicos 📚</h1>
         <a href="{{ route('stories.create') }}" class="btn-small">Nuevo Cuento</a>
     </div>
     @if(session('status'))<div class="status-msg">{{ session('status') }}</div>@endif

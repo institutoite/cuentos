@@ -6,6 +6,7 @@ use App\Models\Story;
 use App\Services\StoryGeneratorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class StoryController extends Controller
 {
@@ -89,13 +90,15 @@ class StoryController extends Controller
         }
 
         try {
-            if (!class_exists('Barryvdh\\DomPDF\\Facade\\Pdf')) {
-                return back()->with('status','Generación de PDF no disponible. Ejecuta: composer require barryvdh/laravel-dompdf');
-            }
-            $view = view('story.pdf', compact('story'));
-            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($view->render());
-            return $pdf->download(($story->title ?? 'cuento').'.pdf');
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('story.pdf', compact('story'));
+            $pdf->setPaper('a4', 'portrait');
+            $pdf->setOption('isRemoteEnabled', true);
+            $pdf->setOption('isHtml5ParserEnabled', true);
+            
+            $filename = str_replace(['/', '\\', ':', '*', '?', '"', '<', '>', '|'], '-', $story->title ?? 'cuento');
+            return $pdf->download($filename . '.pdf');
         } catch (\Throwable $e) {
+            Log::error('PDF generation error: ' . $e->getMessage());
             return back()->with('status','Error generando PDF: '.$e->getMessage());
         }
     }

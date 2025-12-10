@@ -35,6 +35,7 @@ class DemoUserSeeder extends Seeder
             'personaje_favorito' => 'Harry Potter',
             'libro_favorito' => 'La piedra filosofal',
             'animal_favorito' => 'Delfín',
+            'is_pro' => true,
         ]);
     }
 }
